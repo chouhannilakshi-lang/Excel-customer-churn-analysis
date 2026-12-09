@@ -1,9 +1,6 @@
 # Customer Churn Analysis in Excel
 
 An Excel dashboard that analyzes customer churn for a telecom company, built to find out **why customers leave** and where retention efforts should focus.
-
-![Customer Churn Dashboard](dashboard.png)
-
 ## Dataset
 
 - **Telco Customer Churn** dataset: 7,043 customers, 21 columns (demographics, services, contract, billing, churn status).
