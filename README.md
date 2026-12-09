@@ -1,59 +1,122 @@
-# Customer Churn Analysis in Excel
+# Customer Churn Analysis Dashboard in Excel 📊
 
-An Excel dashboard that analyzes customer churn for a telecom company, built to find out **why customers leave** and where retention efforts should focus.
-## Dataset
+## 📌 Project Overview
 
-- **Telco Customer Churn** dataset: 7,043 customers, 21 columns (demographics, services, contract, billing, churn status).
-- Data cleaning: 11 blank `TotalCharges` values (all customers with tenure 0) were set to 0 and the column was converted to numbers.
+The Customer Churn Analysis Dashboard is an Excel-based data analytics project that analyzes customer churn patterns in a telecom company.
 
-## What's inside
+Using the Telco Customer Churn dataset containing 7,043 customer records, this project transforms raw customer data into meaningful KPIs, customer segment analysis, and interactive visualizations to identify groups with higher churn rates.
+
+The dashboard helps stakeholders understand customer retention patterns and make data-driven business decisions.
+
+## 🎯 Objectives
+
+- Calculate the overall customer churn rate.
+- Identify customer segments with high churn rates.
+- Analyze churn based on contract type, internet service, payment method, tenure, and age group.
+- Automate calculations using Excel formulas.
+- Present insights through a visual dashboard.
+
+## ✨ Key Features
+
+- **KPI Cards:** Total customers, churned customers, churn rate, and average tenure.
+- **Segment Analysis:** Churn rate across 16 customer segments.
+- **Tenure Analysis:** Customer count and churn rate across 12-month tenure groups.
+- **Contract Analysis:** Compare churn across contract types and internet services.
+- **Payment Analysis:** Identify payment methods associated with higher churn.
+- **Dynamic Insights:** Automatically updated insight statements based on analysis.
+
+## 🛠️ Excel Tools Used
+
+| Tool / Function | Purpose |
+|---|---|
+| IF | Creating helper columns |
+| COUNTIF / COUNTIFS | Customer segmentation and churn calculations |
+| AVERAGE | Calculating average tenure |
+| IFERROR | Handling calculation errors |
+| TEXT | Formatting dynamic insights |
+| INDEX / MATCH | Retrieving dynamic analysis results |
+| Excel Tables | Structured and expandable data |
+| Charts | Data visualization and dashboard creation |
+
+## 🗂️ Dataset
+
+**Dataset:** Telco Customer Churn
+
+- Total Records: 7,043 customers
+- Total Columns: 21
+- Data Includes: Customer demographics, services, contracts, billing details, and churn status.
+
+**Data Cleaning:**
+- Identified 11 blank values in the TotalCharges column.
+- Replaced blank values with 0 for customers with zero tenure.
+- Converted TotalCharges into numeric format.
+
+## 🏗️ Project Workflow
+
+1. Imported the Telco Customer Churn dataset into Excel.
+2. Cleaned missing values in the TotalCharges column.
+3. Created helper columns using IF formulas.
+4. Built summary tables using COUNTIFS and AVERAGE.
+5. Created KPI cards and charts on the Dashboard sheet.
+6. Developed dynamic insights to highlight important churn patterns.
+7. Prepared recommendations based on the analysis.
+
+## 📑 Workbook Structure
 
 | Sheet | Purpose |
 |---|---|
-| `Dashboard` | KPI cards, 6 charts and 4 insight lines |
-| `Analysis` | All summary tables, built with formulas |
-| `Telco-Customer-Churn` | The cleaned data, with 3 helper columns |
-| `Notes` | Assumptions and changes made to the data |
+| Dashboard | KPI cards, charts, and dynamic insights |
+| Analysis | Summary tables and calculations |
+| Telco-Customer-Churn | Cleaned dataset with helper columns |
+| Notes | Assumptions and data cleaning details |
 
-## Excel techniques used
+## 📈 Key Insights
 
-- **Helper columns** with `IF`: `Churn Flag`, `Tenure Group` (12-month bands), `Senior Label`
-- **Segmentation formulas**: `COUNTIF`, `COUNTIFS`, `AVERAGE`, `IFERROR`
-- **Excel Table** (`tblChurn`) for structured data
-- **Charts**: horizontal bar, doughnut, combination chart (columns + line on a secondary axis), clustered column
-- **Dynamic text**: insight lines that update from the formulas using `TEXT`, `INDEX`, `MATCH`
+| Metric | Result |
+|---|---:|
+| Total Customers | 7,043 |
+| Churned Customers | 1,869 |
+| Overall Churn Rate | 26.54% |
+| Average Tenure | 32.4 months |
 
-## Key results
+**Important Findings:**
 
-| Metric | Value |
-|---|---|
-| Total customers | 7,043 |
-| Churned customers | 1,869 |
-| Churn rate | 26.54% |
-| Average tenure | 32.4 months |
+- **Contract Type:** Month-to-month customers have a 42.7% churn rate, compared to 2.8% for two-year contract customers.
+- **Internet Service:** Fiber optic customers show a 41.9% churn rate, compared to 19.0% for DSL customers.
+- **Payment Method:** Electronic check users have a 45.3% churn rate.
+- **Tenure:** Customers in their first 12 months have a 47.4% churn rate, which falls to 6.6% after five years.
+- **Senior Citizens:** Senior customers have a 41.7% churn rate, compared to 23.6% for non-senior customers.
 
-**Main findings**
+## 💡 Business Recommendations
 
-- **Contract type:** month-to-month customers churn at 42.7%, compared with 11.3% (one year) and 2.8% (two year).
-- **Internet service:** fiber optic customers churn at 41.9%, versus 19.0% for DSL.
-- **Payment method:** electronic check users churn at 45.3%; automatic payment methods are between 15% and 17%.
-- **Tenure:** customers in their first 12 months churn at 47.4%, falling to 6.6% after 5 years.
-- **Senior citizens** churn at 41.7%, versus 23.6% for non-seniors.
+- Offer incentives to encourage month-to-month customers to choose long-term contracts.
+- Introduce onboarding and customer support programs for new customers.
+- Encourage customers to use automatic payment methods.
+- Review fiber optic service quality, pricing, and customer satisfaction.
+- Focus on retention strategies for high-risk customer segments.
 
-## Recommendations
+## ⚠️ Limitations
 
-1. Offer discounts or benefits to move month-to-month customers onto 1-2 year contracts.
-2. Run an onboarding and check-in program for customers in their first 12 months.
-3. Encourage automatic payment methods over electronic check.
-4. Investigate fiber optic service quality and pricing, since churn is high even though it is the premium service.
+- The dataset does not contain State, churn reason, exact age, or data usage information.
+- Age-group analysis is limited to the available Senior Citizen field.
+- The analysis is descriptive and identifies associations rather than proving the causes of customer churn.
 
-## Limitations
+## 🚀 Future Enhancements
 
-- The dataset has no State, churn reason, age or data usage columns, so those views were replaced with contract, payment method and tenure analysis.
-- The analysis is descriptive: it shows which groups churn more, not what causes it.
+- Add PivotTables and Slicers for interactive filtering.
+- Develop a predictive customer churn model using Python and Logistic Regression.
+- Implement Customer Lifetime Value (CLV) analysis.
+- Publish the dashboard using Power BI.
+- Introduce advanced customer segmentation techniques.
 
-## How to use
+## 👩‍💻 Developed By
 
-1. Download `Telco_Churn_Dashboard.xlsx` and open it in Excel.
-2. Go to the `Dashboard` sheet.
-3. To use new data, add rows at the bottom of the Table on the `Telco-Customer-Churn` sheet. The formulas read up to row 10,000.
+**Nilakshi Chouhan**
+
+B.Tech – Computer Science and Engineering
+
+Government Women Engineering College, Ajmer
+
+## 📄 License
+
+This project is developed for educational and academic purposes.
